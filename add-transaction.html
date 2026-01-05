@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Transaction</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/add-transaction.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Add Transaction</h1>
+
+    <!-- TYPE BUTTONS -->
+    <div class="type-toggle">
+      <button type="button" id="incomeBtn" class="type-btn income">
+        Income
+      </button>
+      <button type="button" id="expenseBtn" class="type-btn expense">
+        Expense
+      </button>
+    </div>
+
+    <form id="transactionForm">
+
+      <!-- AMOUNT -->
+      <label>Amount</label>
+      <div class="amount-wrapper">
+        <span class="currency">₹</span>
+        <input type="number" id="amount" min="1" required>
+      </div>
+
+      <!-- CATEGORY -->
+      <label>Category</label>
+      <input type="text" id="category" required>
+
+      <!-- NOTE -->
+      <label>Note</label>
+      <input type="text" id="note" placeholder="Optional">
+
+      <button type="submit">Save Transaction</button>
+    </form>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/add-transaction.js"></script>
+
+</body>
+</html>

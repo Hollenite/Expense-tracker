@@ -1,0 +1,148 @@
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: var(--primary);
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  font-size: 15px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+  background: rgba(255,255,255,0.25);
+}
+
+/* MAIN AREA */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* TOP BAR */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* SUMMARY CARDS */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  font-weight: bold;
+}
+
+/* CHARTS */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.chart-box {
+  background: white;
+  height: 250px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #777;
+}
+
+/* TRANSACTIONS */
+.transactions {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#transactionList {
+  list-style: none;
+  padding: 0;
+}
+
+#transactionList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: #f1f5f9;
+}
+
+#transactionList li.income {
+  border-left: 5px solid var(--income);
+}
+
+#transactionList li.expense {
+  border-left: 5px solid var(--expense);
+}
+
+#transactionList button {
+  margin-left: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.card h3 {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+
+#transactionList li span:first-child {
+  color: #0f172a;
+}
+
+#transactionList li span:last-child {
+  font-weight: bold;
+}
+#transactionList li:hover {
+  background: #e2e8f0;
+}
+
+
+.main {
+  padding: 30px;
+}
+
+.summary {
+  margin-bottom: 40px;
+}
+
+.charts {
+  margin-bottom: 40px;
+}

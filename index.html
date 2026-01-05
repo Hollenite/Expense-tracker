@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker | Login</title>
+  <link rel="stylesheet" href="css/login.css">
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Expense Tracker</h1>
+    <p>Sign in with Google</p>
+
+    <div id="g_id_onload"
+         data-client_id="725082206552-cvhvdse7omdanp054q4oi1gbdv1j3ll6.apps.googleusercontent.com"
+         data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin"
+         data-type="standard"
+         data-size="large">
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
