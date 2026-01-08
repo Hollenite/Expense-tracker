@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box">
+            <div class="logo large">ET</div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to manage your expenses</p>
+            
+            <div class="google-btn-wrapper">
+                <div id="g_id_onload"
+                    data-client_id="725082206552-cvhvdse7omdanp054q4oi1gbdv1j3ll6.apps.googleusercontent.com"
+                    data-callback="handleCredentialResponse"
+                    data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                    data-type="standard"
+                    data-size="large"
+                    data-theme="outline"
+                    data-text="sign_in_with"
+                    data-shape="rectangular"
+                    data-logo_alignment="left">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="app" id="appUI" style="filter: blur(5px); pointer-events: none;">
+
+        <div class="sidebar">
+            <div class="logo">ET</div>
+            <h2>Expense Tracker</h2>
+            <p>Financial Dashboard</p>
+
+            <div class="nav">
+                <button id="navDashboard" class="active" onclick="showDashboard()">Dashboard</button>
+                <button id="navAnalytics" onclick="showAnalytics()">Analytics</button>
+            </div>
+
+            <button class="logout" onclick="logout()">Log Out</button>
+        </div>
+
+        <div class="main">
+
+            <section id="dashboardSection">
+
+                <div class="header">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p id="userGreeting">Welcome back!</p>
+                    </div>
+                    <div class="header-right">
+                        <input id="search" placeholder="Search transactions..." />
+                        <button class="add-btn" onclick="openModal()">Add Transaction</button>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <div class="card green">
+                        <h3>Total Income</h3>
+                        <div class="value" id="income">₹0</div>
+                    </div>
+                    <div class="card red">
+                        <h3>Total Expense</h3>
+                        <div class="value" id="expense">₹0</div>
+                    </div>
+                    <div class="card purple">
+                        <h3>Balance</h3>
+                        <div class="value" id="balance">₹0</div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <div class="box">
+                        <h3>Monthly Budget</h3>
+
+                        <div class="budget-row">
+                            <span>₹</span>
+                            <input id="budgetInput" type="number" min="1" />
+                            <button onclick="saveBudget()">Update</button>
+                        </div>
+
+                        <div class="progress">
+                            <div id="budgetFill" class="progress-fill"></div>
+                        </div>
+
+                        <p id="budgetText"></p>
+                    </div>
+
+                    <div class="box">
+                        <h3>Top Expenses</h3>
+                        <div id="top"></div>
+                    </div>
+                </div>
+
+                <div class="transactions">
+                    <h3>Recent Transactions</h3>
+                    <div id="list"></div>
+                </div>
+            </section>
+
+            <section id="analyticsSection" style="display:none">
+                <h1>Analytics</h1>
+
+                <div class="grid">
+                    <div class="box">
+                        <h3>Income vs Expense</h3>
+                        <div class="canvas-container">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <h3>Expense Distribution</h3>
+                        <div class="canvas-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3>Spending Trend</h3>
+                    <div class="canvas-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3>Insights</h3>
+                    <ul id="insightsList"></ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h3>Add Transaction</h3>
+
+            <div class="type-btns">
+                <button class="income active" onclick="setType('income')">Income</button>
+                <button class="expense" onclick="setType('expense')">Expense</button>
+            </div>
+
+            <input id="amountInput" type="number" placeholder="Amount" />
+            <input id="categoryInput" placeholder="Category" />
+            <input id="noteInput" placeholder="Note (optional)" />
+
+            <div class="modal-actions">
+                <button class="add-btn" onclick="addTransaction()">Add Transaction</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
