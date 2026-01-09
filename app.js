@@ -1,4 +1,3 @@
-// ---------- APP STATE ----------
 let state = {
   transactions: JSON.parse(localStorage.getItem("transactions")) || [],
   budget: Number(localStorage.getItem("budget")) || 8000,
@@ -7,12 +6,9 @@ let state = {
   user: JSON.parse(localStorage.getItem("user_session")) || null // Check if already logged in
 };
 
-// ---------- DOM ELEMENTS ----------
 const loginOverlay = document.getElementById("loginOverlay");
 const appUI = document.getElementById("appUI");
 const userGreeting = document.getElementById("userGreeting");
-
-// Core Elements
 const incomeEl = document.getElementById("income");
 const expenseEl = document.getElementById("expense");
 const balanceEl = document.getElementById("balance");
@@ -23,71 +19,50 @@ const list = document.getElementById("list");
 const topList = document.getElementById("top");
 const insightsList = document.getElementById("insightsList");
 const modal = document.getElementById("modal");
-
-// Inputs
 const amountInput = document.getElementById("amountInput");
 const categoryInput = document.getElementById("categoryInput");
 const noteInput = document.getElementById("noteInput");
 const searchInput = document.getElementById("search");
-
-// Sections
 const dashboardSection = document.getElementById("dashboardSection");
 const analyticsSection = document.getElementById("analyticsSection");
 const navDashboard = document.getElementById("navDashboard");
 const navAnalytics = document.getElementById("navAnalytics");
-
-// Charts
 const incomeExpenseChartCanvas = document.getElementById("incomeExpenseChart");
 const categoryChartCanvas = document.getElementById("categoryChart");
 const trendChartCanvas = document.getElementById("trendChart");
 
-// Set initial budget
 budgetInput.value = state.budget;
-
-// ---------- AUTH (GOOGLE IDENTITY SERVICES) ----------
-
-// 1. Check if user is already logged in on load
 if (state.user) {
   enableApp(state.user);
 } else {
-  // Show login overlay
   loginOverlay.style.display = "flex";
 }
 
-// 2. Callback function for Google (Must be global)
 window.handleCredentialResponse = function(response) {
   try {
-    // decodeJwtResponse is a custom function (defined below)
     const responsePayload = decodeJwtResponse(response.credential);
-    
     console.log("ID: " + responsePayload.sub);
     console.log('Full Name: ' + responsePayload.name);
     console.log('Given Name: ' + responsePayload.given_name);
     console.log('Image URL: ' + responsePayload.picture);
     console.log('Email: ' + responsePayload.email);
-
-    // Save user to state and local storage
     state.user = responsePayload;
     localStorage.setItem("user_session", JSON.stringify(state.user));
-
     enableApp(state.user);
   } catch (e) {
     console.error("Error decoding JWT", e);
   }
 }
 
-// 3. Helper to decode the Google JWT (JSON Web Token)
 function decodeJwtResponse(token) {
     var base64Url = token.split('.')[1];
     var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
     var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
         return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
     }).join(''));
-
     return JSON.parse(jsonPayload);
 }
 
-// 4. Update UI after login
 function enableApp(user) {
   loginOverlay.style.display = "none";
   appUI.style.filter = "none";
@@ -96,16 +71,12 @@ function enableApp(user) {
   renderDashboard();
 }
 
-// 5. Logout
 function logout() {
   state.user = null;
   localStorage.removeItem("user_session");
-  // Reload page to reset Google button and state
   window.location.reload();
 }
 
-
-// ---------- NAV ----------
 function showDashboard() {
   dashboardSection.style.display = "block";
   analyticsSection.style.display = "none";
@@ -118,29 +89,23 @@ function showAnalytics() {
   analyticsSection.style.display = "block";
   navAnalytics.classList.add("active");
   navDashboard.classList.remove("active");
-  
-  // Slight delay to ensure DOM is ready for Chart.js
   setTimeout(renderAnalytics, 100);
 }
 
-// ---------- SEARCH ----------
 searchInput.addEventListener("input", e => {
   state.search = e.target.value.toLowerCase();
   renderDashboard();
 });
 
-// ---------- MODAL ----------
 function openModal() { modal.style.display = "flex"; }
 function closeModal() { modal.style.display = "none"; }
 
-// ---------- TYPE ----------
 function setType(type) {
   state.type = type;
   document.querySelectorAll(".type-btns button").forEach(b => b.classList.remove("active"));
   document.querySelector(`.type-btns .${type}`).classList.add("active");
 }
 
-// ---------- BUDGET ----------
 function saveBudget() {
   const value = Number(budgetInput.value);
   if (value <= 0) return;
@@ -149,7 +114,6 @@ function saveBudget() {
   renderDashboard();
 }
 
-// ---------- TRANSACTIONS ----------
 function addTransaction() {
   const amount = Number(amountInput.value);
   const category = categoryInput.value.trim();
@@ -183,7 +147,6 @@ function deleteTx(id) {
   renderDashboard();
 }
 
-// ---------- RENDER FUNCTIONS ----------
 function renderDashboard() {
   const txs = state.transactions.filter(t =>
     t.category.toLowerCase().includes(state.search) ||
@@ -208,8 +171,8 @@ function renderDashboard() {
     raw < 100 ? `⚠ Approaching limit (${raw.toFixed(0)}%)` :
     `⚠ Budget exceeded by ₹${(expense - state.budget).toLocaleString()}`;
 
-  // --- POLISHED TRANSACTIONS LIST ---
-  list.innerHTML = "";
+
+    list.innerHTML = "";
   const sortedTxs = [...txs].sort((a,b) => b.id - a.id);
   
   if (sortedTxs.length === 0) {
@@ -236,7 +199,6 @@ function renderDashboard() {
     });
   }
 
-  // --- POLISHED TOP EXPENSES ---
   const map = {};
   txs.filter(t=>t.type==="expense").forEach(t=>{
     map[t.category]=(map[t.category]||0)+t.amount;
@@ -275,7 +237,6 @@ function renderAnalytics() {
   if (categoryChart) categoryChart.destroy();
   if (trendChart) trendChart.destroy();
 
-  // 1. Income vs Expense
   incomeExpenseChart = new Chart(incomeExpenseChartCanvas, {
     type: "bar",
     data: {
@@ -295,7 +256,6 @@ function renderAnalytics() {
     }
   });
 
-  // 2. Categories
   const catMap = {};
   txs.filter(t=>t.type==="expense").forEach(t=>{
     catMap[t.category]=(catMap[t.category]||0)+t.amount;
@@ -319,7 +279,6 @@ function renderAnalytics() {
     }
   });
 
-  // 3. Trend Line
   const expenseTxs = txs.filter(t => t.type === "expense").sort((a, b) => a.id - b.id);
   const labels = expenseTxs.map((_, i) => `Tx ${i + 1}`);
   const dataPoints = expenseTxs.map(t => t.amount);
@@ -352,7 +311,6 @@ function renderAnalytics() {
     }
   });
 
-  // --- POLISHED INSIGHTS CARDS ---
   const balance = income - expense;
   const isNegative = balance < 0;
   
