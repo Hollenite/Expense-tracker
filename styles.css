@@ -14,7 +14,6 @@ body {
   transition: filter 0.3s;
 }
 
-/* --- LOGIN OVERLAY --- */
 .login-overlay {
   position: fixed;
   inset: 0;
@@ -48,7 +47,6 @@ body {
   margin-bottom: 24px;
 }
 
-/* Sidebar */
 .sidebar {
   width: 260px;
   background: white;
@@ -67,7 +65,6 @@ body {
   justify-content: center;
   color: white;
   margin: 0 auto 12px;
-  /* Removed font-size: 28px/bold since we are using SVG now */
 }
 
 .nav button {
@@ -78,7 +75,6 @@ body {
   border: none;
   background: none;
   cursor: pointer;
-  /* NEW: Aligns icon and text */
   display: flex;
   align-items: center;
   gap: 12px;
@@ -95,7 +91,6 @@ body {
   font-weight: 600;
 }
 
-/* NEW: Ensures SVG icon takes the text color */
 .nav button svg {
   stroke: currentColor;
 }
@@ -106,7 +101,6 @@ body {
   background: none;
   color: #ef4444;
   cursor: pointer;
-  /* NEW: Aligns icon and text */
   display: flex;
   align-items: center;
   gap: 12px;
@@ -115,14 +109,12 @@ body {
   font-size: 15px;
 }
 
-/* Main */
 .main {
   flex: 1;
   padding: 32px;
   overflow-y: auto;
 }
 
-/* Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -145,7 +137,6 @@ body {
   cursor: pointer;
 }
 
-/* Cards */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -176,7 +167,6 @@ body {
   font-weight: 700;
 }
 
-/* Boxes */
 .grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -190,14 +180,12 @@ body {
   border-radius: 24px;
 }
 
-/* --- CHART CONTAINER FIX --- */
 .canvas-container {
   position: relative;
   height: 300px;
   width: 100%;
 }
 
-/* Budget */
 .progress {
   height: 14px;
   background: #e5e7eb;
@@ -236,7 +224,6 @@ body {
   cursor: pointer;
 }
 
-/* Transactions */
 .transactions {
   background: white;
   padding: 28px;
@@ -260,7 +247,6 @@ body {
   color: #dc2626;
 }
 
-/* Modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -384,13 +370,11 @@ body {
   color: #4b5563;
 }
 
-/* --- POLISHED TRANSACTIONS (Replace existing .tx styles) --- */
 .tx {
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: white;
-  /* Clean white look */
   padding: 16px;
   border-radius: 16px;
   margin-bottom: 12px;
@@ -479,7 +463,6 @@ body {
   opacity: 1;
 }
 
-/* --- POLISHED TOP EXPENSES --- */
 .top-item {
   display: flex;
   align-items: center;
@@ -534,7 +517,6 @@ body {
   border-radius: 99px;
 }
 
-/* --- POLISHED INSIGHTS --- */
 #insightsList {
   list-style: none;
   padding: 0;
