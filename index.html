@@ -12,7 +12,12 @@
 
     <div id="loginOverlay" class="login-overlay">
         <div class="login-box">
-            <div class="logo large">ET</div>
+            <div class="logo large">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+        </svg>
+    </div>  
             <h2>Welcome Back</h2>
             <p>Sign in to manage your expenses</p>
             
@@ -38,14 +43,44 @@
     <div class="app" id="appUI" style="filter: blur(5px); pointer-events: none;">
 
 <div class="sidebar">
-    <div class="logo">ET</div>
+    <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+        </svg>
+    </div>
+    
     <h2>Expense Tracker</h2>
+    
     <div class="nav">
-        <button id="navDashboard" class="active" onclick="showDashboard()">Dashboard</button>
-        <button id="navAnalytics" onclick="showAnalytics()">Analytics</button>
+        <button id="navDashboard" class="active" onclick="showDashboard()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Dashboard
+        </button>
+
+        <button id="navAnalytics" onclick="showAnalytics()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Analytics
+        </button>
     </div>
 
-    <button class="logout" onclick="logout()">Log Out</button>
+    <button class="logout" onclick="logout()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Log Out
+    </button>
 </div>
 
         <div class="main">
@@ -53,15 +88,21 @@
             <section id="dashboardSection">
 
                 <div class="header">
-                    <div>
-                        <h1>Dashboard</h1>
-                        <p id="userGreeting">Welcome back!</p>
-                    </div>
-                    <div class="header-right">
-                        <input id="search" placeholder="Search transactions..." />
-                        <button class="add-btn" onclick="openModal()">Add Transaction</button>
-                    </div>
-                </div>
+    <div>
+        <h1 style="display: flex; align-items: center; gap: 10px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Dashboard
+        </h1>
+        <p id="userGreeting">Welcome back!</p>
+    </div>
+    <div class="header-right">
+        <input id="search" placeholder="Search transactions..." />
+        <button class="add-btn" onclick="openModal()">Add Transaction</button>
+    </div>
+</div>
 
                 <div class="cards">
                     <div class="card green">
@@ -108,7 +149,13 @@
             </section>
 
             <section id="analyticsSection" style="display:none">
-                <h1>Analytics</h1>
+                <h1 style="display: flex; align-items: center; gap: 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+        Analytics
+    </h1>
 
                 <div class="grid">
                     <div class="box">
