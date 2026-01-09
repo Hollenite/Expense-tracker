@@ -193,9 +193,9 @@ function renderDashboard() {
   const income = txs.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
   const expense = txs.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
 
-  incomeEl.textContent = "₹" + income;
-  expenseEl.textContent = "₹" + expense;
-  balanceEl.textContent = "₹" + (income - expense);
+  incomeEl.textContent = "₹" + income.toLocaleString();
+  expenseEl.textContent = "₹" + expense.toLocaleString();
+  balanceEl.textContent = "₹" + (income - expense).toLocaleString();
 
   const raw = state.budget > 0 ? (expense / state.budget) * 100 : 0;
   const percent = Math.min(raw, 100);
@@ -206,33 +206,64 @@ function renderDashboard() {
   budgetText.textContent =
     raw < 70 ? `✓ Within budget (${raw.toFixed(0)}%)` :
     raw < 100 ? `⚠ Approaching limit (${raw.toFixed(0)}%)` :
-    `⚠ Budget exceeded by ₹${expense - state.budget}`;
+    `⚠ Budget exceeded by ₹${(expense - state.budget).toLocaleString()}`;
 
+  // --- POLISHED TRANSACTIONS LIST ---
   list.innerHTML = "";
   const sortedTxs = [...txs].sort((a,b) => b.id - a.id);
   
-  sortedTxs.forEach(t => {
-    list.innerHTML += `
-      <div class="tx ${t.type}">
-        <span>${t.category} (${t.note || "—"})</span>
-        <span>${t.type==="income"?"+":"-"}₹${t.amount}
-          <button style="border:none; background:none; cursor:pointer;" onclick="deleteTx(${t.id})">✖</button>
-        </span>
-      </div>`;
-  });
+  if (sortedTxs.length === 0) {
+    list.innerHTML = `<div style="text-align:center; color:#9ca3af; padding: 20px;">No transactions found.</div>`;
+  } else {
+    sortedTxs.forEach(t => {
+      const isIncome = t.type === "income";
+      list.innerHTML += `
+        <div class="tx">
+          <div class="tx-left">
+            <div class="tx-icon ${t.type}">
+              ${isIncome ? "↓" : "↑"}
+            </div>
+            <div class="tx-details">
+              <span class="tx-category">${t.category}</span>
+              <span class="tx-note">${t.note || "No details"}</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center;">
+             <span class="tx-amount ${t.type}">${isIncome ? "+" : "-"}₹${t.amount.toLocaleString()}</span>
+             <button class="delete-btn" onclick="deleteTx(${t.id})" title="Delete">✕</button>
+          </div>
+        </div>`;
+    });
+  }
 
+  // --- POLISHED TOP EXPENSES ---
   const map = {};
   txs.filter(t=>t.type==="expense").forEach(t=>{
     map[t.category]=(map[t.category]||0)+t.amount;
   });
 
-  topList.innerHTML = Object.entries(map)
-    .sort((a,b)=>b[1]-a[1])
-    .slice(0,3)
-    .map(([c,a],i)=>`<div>${i+1}. ${c} — ₹${a}</div>`)
-    .join("");
-}
+  const sortedExpenses = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const maxVal = sortedExpenses.length > 0 ? sortedExpenses[0][1] : 1; // avoid divide by zero
 
+  topList.innerHTML = sortedExpenses.length === 0 
+    ? `<div style="color:#9ca3af; font-size:14px;">No expenses yet.</div>`
+    : sortedExpenses.map(([c,a],i)=> {
+        const barWidth = (a / maxVal) * 100;
+        return `
+        <div class="top-item">
+            <div class="rank-badge">${i+1}</div>
+            <div class="top-details">
+                <div class="top-cat">
+                    <span>${c}</span>
+                    <span>₹${a.toLocaleString()}</span>
+                </div>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width: ${barWidth}%"></div>
+                </div>
+            </div>
+        </div>`;
+    }).join("");
+}
 let incomeExpenseChart, categoryChart, trendChart;
 
 function renderAnalytics() {
@@ -253,12 +284,14 @@ function renderAnalytics() {
         label: "Amount",
         data: [income, expense],
         backgroundColor: ["#22c55e", "#ef4444"],
-        borderRadius: 10
+        borderRadius: 8,
+        barThickness: 40
       }]
     },
     options: { 
       responsive: true,
-      maintainAspectRatio: false 
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } }
     }
   });
 
@@ -275,20 +308,19 @@ function renderAnalytics() {
       datasets: [{
         data: Object.values(catMap),
         backgroundColor: ["#f87171", "#fb923c", "#fbbf24", "#a3e635", "#34d399", "#22d3ee", "#818cf8"],
-        borderWidth: 0
+        borderWidth: 0,
+        hoverOffset: 10
       }]
     },
     options: { 
       responsive: true, 
-      maintainAspectRatio: false 
+      maintainAspectRatio: false,
+      cutout: '70%'
     }
   });
 
-  // 3. Trend Line (Robust Fix)
-  const expenseTxs = txs
-    .filter(t => t.type === "expense")
-    .sort((a, b) => a.id - b.id);
-
+  // 3. Trend Line
+  const expenseTxs = txs.filter(t => t.type === "expense").sort((a, b) => a.id - b.id);
   const labels = expenseTxs.map((_, i) => `Tx ${i + 1}`);
   const dataPoints = expenseTxs.map(t => t.amount);
 
@@ -300,23 +332,53 @@ function renderAnalytics() {
         label: "Expense History",
         data: dataPoints,
         borderColor: "#6366f1",
-        backgroundColor: "rgba(99, 102, 241, 0.2)",
+        backgroundColor: "rgba(99, 102, 241, 0.1)",
         tension: 0.4,
-        fill: true
+        fill: true,
+        pointRadius: 4,
+        pointBackgroundColor: "#fff",
+        pointBorderColor: "#6366f1",
+        pointBorderWidth: 2
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
       scales: {
-        y: { beginAtZero: true }
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, grid: { borderDash: [5, 5] } }
       }
     }
   });
 
+  // --- POLISHED INSIGHTS CARDS ---
+  const balance = income - expense;
+  const isNegative = balance < 0;
+  
   insightsList.innerHTML = `
-    <li>${expense > income ? "⚠ Expenses exceed income" : "✓ Income exceeds expenses"}</li>
-    <li>📌 Total transactions: ${txs.length}</li>
-    <li>💰 Net Balance: ₹${income - expense}</li>
+    <div class="insight-card ${isNegative ? 'warning' : 'success'}">
+        <div class="insight-icon">${isNegative ? '⚠' : '✓'}</div>
+        <div class="insight-text">
+            <h4>Health</h4>
+            <p>${isNegative ? "Expenses exceed income" : "Healthy balance"}</p>
+        </div>
+    </div>
+    
+    <div class="insight-card info">
+        <div class="insight-icon">📌</div>
+        <div class="insight-text">
+            <h4>Activity</h4>
+            <p>${txs.length} Transactions</p>
+        </div>
+    </div>
+
+    <div class="insight-card info">
+        <div class="insight-icon">💰</div>
+        <div class="insight-text">
+            <h4>Net Balance</h4>
+            <p>₹${balance.toLocaleString()}</p>
+        </div>
+    </div>
   `;
 }

@@ -37,18 +37,16 @@
 
     <div class="app" id="appUI" style="filter: blur(5px); pointer-events: none;">
 
-        <div class="sidebar">
-            <div class="logo">ET</div>
-            <h2>Expense Tracker</h2>
-            <p>Financial Dashboard</p>
+<div class="sidebar">
+    <div class="logo">ET</div>
+    <h2>Expense Tracker</h2>
+    <div class="nav">
+        <button id="navDashboard" class="active" onclick="showDashboard()">Dashboard</button>
+        <button id="navAnalytics" onclick="showAnalytics()">Analytics</button>
+    </div>
 
-            <div class="nav">
-                <button id="navDashboard" class="active" onclick="showDashboard()">Dashboard</button>
-                <button id="navAnalytics" onclick="showAnalytics()">Analytics</button>
-            </div>
-
-            <button class="logout" onclick="logout()">Log Out</button>
-        </div>
+    <button class="logout" onclick="logout()">Log Out</button>
+</div>
 
         <div class="main">
 
