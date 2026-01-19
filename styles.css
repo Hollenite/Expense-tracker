@@ -91,10 +91,6 @@ body {
   font-weight: 600;
 }
 
-.nav button svg {
-  stroke: currentColor;
-}
-
 .logout {
   margin-top: auto;
   border: none;
