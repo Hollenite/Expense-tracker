@@ -94,7 +94,7 @@ State changes are:
 
 1. Clone the repository  
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Hollenite/Expense-tracker.git
    ```
 
 2. Open `index.html` in any modern web browser  
@@ -129,7 +129,8 @@ A demo video demonstrating:
 - User interactions  
 - Live DOM updates  
 
-Demo video link to be added.
+Demo video link:
+https://www.youtube.com/watch?v=V9bywU9Qgq4
 
 ---
 
